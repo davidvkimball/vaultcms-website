@@ -8,6 +8,10 @@ minimumReleaseAgeExclude:
   - astro
   - '@astrojs/markdown-satteri'
   - vscode-languageserver-protocol
-  - '@astrojs/netlify@8.2.0'
-  - '@astrojs/internal-helpers@0.11.0'
+  - '@astrojs/netlify@8.2.0 || 8.2.15'
+  - '@astrojs/internal-helpers@0.11.0 || 0.14.0'
   - '@astrojs/sitemap@3.7.4'
+  - '@astrojs/runtime@0.1.4'
+  - '@astrojs/vite-plugin-astro@0.1.5'
+  - '@astrojs/react-renderer@0.1.5'
+  - '@astrojs/react@7.1.10'
