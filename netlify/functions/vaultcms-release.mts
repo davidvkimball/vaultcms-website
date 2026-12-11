@@ -1,15 +1,20 @@
-import type { APIRoute } from 'astro';
-
+// The latest vaultcms release tag, for the version badge on the homepage
+// (src/components/VersionDisplay.tsx).
+//
+// A standalone Netlify Function rather than an Astro on-demand route: keeping the
+// Astro Netlify adapter just for this sent every unknown URL through the adapter's
+// SSR function to render the 404, which spent the team's function allowance on
+// bot scans. The site is now fully static and only /api/* runs code.
+//
 // On demand rather than prerendered: a version baked in at build time would go
-// stale the moment a new vaultcms release ships without a site redeploy, and
-// then disagree with what /api/download-latest actually hands out.
-export const prerender = false;
+// stale the moment a new vaultcms release ships without a site redeploy, and then
+// disagree with what /api/download-latest actually hands out.
 
 const RELEASES_URL = 'https://github.com/davidvkimball/vaultcms/releases/latest';
 
-// Netlify's CDN holds the answer so GitHub (60 unauthenticated requests an hour
-// per IP) is asked at most about once an hour, not once per page view. A failed
-// lookup is cached briefly so an outage does not pin a missing version for long.
+// Netlify's CDN holds the answer so GitHub (60 unauthenticated requests an hour per
+// IP) is asked at most about once an hour, not once per page view. A failed lookup
+// is cached briefly so an outage does not pin a missing version for long.
 function json(body: object, cdnMaxAge: number) {
   return new Response(JSON.stringify(body), {
     status: 200,
@@ -21,7 +26,7 @@ function json(body: object, cdnMaxAge: number) {
   });
 }
 
-export const GET: APIRoute = async () => {
+export default async () => {
   try {
     const res = await fetch('https://api.github.com/repos/davidvkimball/vaultcms/releases/latest', {
       headers: { 'User-Agent': 'vaultcms-website', Accept: 'application/vnd.github.v3+json' },
@@ -37,3 +42,5 @@ export const GET: APIRoute = async () => {
     return json({ tag_name: null, html_url: RELEASES_URL }, 300);
   }
 };
+
+export const config = { path: '/api/vaultcms-release' };

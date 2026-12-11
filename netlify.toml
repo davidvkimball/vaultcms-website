@@ -31,3 +31,11 @@
   to = "/api/download-latest"
   status = 302
   force = true
+
+# The Astro Netlify adapter used to emit this header itself. The adapter is gone
+# (see astro.config.mjs), so it lives here now. Files under /_astro/ carry a
+# content hash in their names, so a year-long immutable cache is safe.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

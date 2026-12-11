@@ -11,7 +11,7 @@ export function VersionDisplay() {
   const [release, setRelease] = useState<Release | null>(null);
 
   useEffect(() => {
-    // Served by src/pages/api/vaultcms-release.ts. Any failure, including the
+    // Served by netlify/functions/vaultcms-release.mts. Any failure, including the
     // endpoint's own null tag when GitHub is unreachable, just hides the line.
     fetch("/api/vaultcms-release")
       .then((r) => (r.ok ? r.json() : null))
